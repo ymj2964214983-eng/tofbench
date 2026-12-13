@@ -1,0 +1,85 @@
+*{box-sizing:border-box}
+:root{--ink:#142d31;--green:#08695e;--edge:#d7e1de;--muted:#566d70}
+body{margin:0;background:#f3f6f4;color:var(--ink);font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1200px;width:92%;margin:auto}
+header{background:white;border-bottom:1px solid var(--edge)}
+.top,.brand,.row,.actions,.heading,.source,.legend,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top{height:74px}
+.brand{font-size:22px;letter-spacing:-.8px;font-weight:750;gap:10px}
+small,.eyebrow,#source,#cursor,strong,input{font-family:Consolas,monospace}
+small{font-size:12px;letter-spacing:0;color:var(--muted);font-weight:400}
+button,input{border:1px solid var(--edge);border-radius:8px;color:inherit;background:#fff;font-size:14px}
+button{cursor:pointer;padding:10px 16px;white-space:nowrap;font-weight:600}
+.primary{background:var(--green);border-color:var(--green);color:white}
+button:hover{filter:brightness(.94)}
+button:disabled{opacity:.45;cursor:default}
+.heading{margin:32px 0 22px;align-items:end}
+.eyebrow{font-size:12px;letter-spacing:2px;color:var(--green);font-weight:bold}
+h1,h2,p{margin:0}
+h1{font-size:30px;letter-spacing:1px;margin-top:4px}
+h2{font-size:17px;font-weight:600}
+.source{margin-bottom:5px;gap:10px;max-width:50%;color:var(--muted)}
+#source{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#kind{font-size:12px;background:#d8efe6;color:#075d53;padding:4px 9px;border-radius:5px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px}
+aside,article,.bottom{padding:21px;background:white;border:1px solid var(--edge);border-radius:14px}
+aside{padding:22px}
+.diagram{width:100%;margin:12px auto;display:block}
+form{display:grid;gap:14px}
+label{font-weight:600;font-size:13px}
+label span{float:right;font-weight:400;color:var(--muted)}
+input{margin-top:5px;padding:9px 12px;width:100%;font-size:16px;background:#fafcfb}
+aside p{margin-top:14px;font-size:12px}
+p,article span,footer{color:var(--muted);font-size:13px}
+section{min-width:0;display:flex;flex-direction:column;gap:16px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+article{padding:17px 18px;overflow:auto}
+strong{display:block;font-size:clamp(21px,2.3vw,32px);letter-spacing:-1px;line-height:1.25;margin-top:8px}
+article:first-child strong{color:var(--green)}
+article:last-child strong{color:#b8561b}
+.plot{border-radius:15px;background:#102e35;color:white;padding:22px 24px 17px;flex:1;display:flex;flex-direction:column}
+.tabs{background:#203f47;padding:4px;border-radius:8px}
+.tabs button{border:0;padding:6px 13px;color:#bfd1d4;background:transparent;font-size:13px}
+.tabs [aria-pressed=true]{background:#dcf9ec;color:#13423a;border-radius:5px}
+.legend{justify-content:flex-start;gap:7px;color:#c0d6da;font-size:12px;margin:14px 0}
+i{width:18px;height:3px;background:#69ebc4}
+i+i{margin-left:12px;background:#577984;width:11px;height:11px;border-radius:2px}
+i:last-child{background:#ffac67;border-radius:50%;width:9px;height:9px}
+canvas{display:block;width:100%;height:295px;flex:auto;min-height:0;cursor:crosshair}
+#cursor{color:#bad4d8;margin-top:8px;font-size:12px;min-height:20px}
+.bottom p{margin-top:5px}
+.bottom button:last-child{color:var(--green);background:#e9f6f1;border-color:#c7e7dc}
+footer{padding:20px 0 32px;align-items:start;font-size:12px;flex-wrap:wrap}
+summary{cursor:pointer}
+details[open]{width:100%}
+details p{margin-top:10px}
+#error{background:#ffece0;color:#812f09;padding:12px;border-radius:8px}
+@media(max-width:980px){
+.layout{grid-template-columns:1fr}
+aside{order:2}
+.diagram{display:none}
+form{grid-template-columns:repeat(2,1fr);margin-top:14px}
+form button{grid-column:1/-1}
+}
+@media(max-width:640px){
+.wrap{width:94%}
+.top{height:62px}
+.brand{font-size:17px;gap:5px}
+.brand svg{width:26px}
+small{display:none}
+button{font-size:12px;padding:9px}
+.actions,.stats{gap:7px}
+.heading{margin:19px 0 14px;flex-wrap:wrap}
+h1{font-size:23px}
+.eyebrow{font-size:10px}
+.stats{grid-template-columns:1fr 1fr}
+article{padding:12px 15px}
+strong{font-size:24px;margin-top:4px}
+.plot,.bottom{padding:15px 12px}
+canvas{height:220px}
+.bottom{flex-wrap:wrap}
+section,.layout{gap:10px}
+h2{font-size:15px}
+#cursor{min-height:34px}
+.source{font-size:12px;gap:5px}
+}

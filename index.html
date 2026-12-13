@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ToFBench · 超声时差分析</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+    <rect width="36" height="36" rx="10" fill="#08695e"/>
+    <path d="M5 18h5l3-8 5 17 4-21 4 12h5" stroke="#82f4ca" fill="none" stroke-width="2.4" stroke-linejoin="round"/>
+  </svg>ToFBench <small>v1.0.0</small></div>
+  <div class="actions"><button id="demo">重载示例</button><button class="primary" id="open">↑　导入 CSV</button></div>
+  <input hidden id="file" type="file" accept=".csv,text/csv">
+</div></header>
+<main class="wrap">
+  <div class="heading">
+    <div><div class="eyebrow">TRANSIT TIME &nbsp; / &nbsp; 01</div><h1>超声时差分析</h1></div>
+    <div class="source"><b id="kind">合成数据</b><span id="source">demo.csv</span></div>
+  </div>
+  <div class="layout">
+    <aside>
+      <h2>分析参数</h2>
+      <svg class="diagram" viewBox="0 0 224 105" role="img" aria-label="声程 L 与管轴夹角 θ 示意">
+        <path d="M6 19H218M6 86H218" stroke="#6a827e" stroke-width="3"/>
+        <path d="M6 53H218M72 86H201" stroke="#a2b4b1" stroke-dasharray="4 4"/>
+        <path d="M72 86L149 19" stroke="#007566" stroke-width="2.5"/>
+        <path d="M75 73L72 86 85 84M136 21L149 19 146 32M103 86A31 31 0 0 0 95 66" stroke="#007566" stroke-width="2" fill="none"/>
+        <path d="M18 53H65L57 47M65 53L57 59" fill="none" stroke="#456762" stroke-width="2"/>
+        <path d="M62 93H82M139 12H159" stroke="#153d39" stroke-width="9"/>
+        <g fill="#006c60" font-size="14" font-weight="700"><text x="92" y="44">L</text><text x="109" y="77">θ</text><text x="35" y="44">v</text></g>
+      </svg>
+      <form id="settings">
+        <label>有效声程 L <span>mm</span><input id="length" type="number" step="any" value="100" required></label>
+        <label>声束与管轴夹角 θ <span>°</span><input id="angle" type="number" step="any" value="45" required></label>
+        <label>开头零流点数 <span>点</span><input id="zero" type="number" step="1" value="80" required></label>
+        <label>异常阈值下限 <span>ns</span><input id="floor" type="number" step="any" value="5" required></label>
+        <button class="primary">应用参数</button>
+      </form>
+      <p>仅在确认开头静止时填写零流点数，否则填 0。导入文件后请核对声程与夹角。</p>
+    </aside>
+    <section>
+      <div role="alert" id="error" hidden></div>
+      <div class="stats">
+        <article><span>平均流速 · m/s</span><strong id="mean"></strong></article>
+        <article><span>标准差 · m/s</span><strong id="std"></strong></article>
+        <article><span>零流偏差 · ns</span><strong id="bias"></strong></article>
+        <article><span>异常点 · 个</span><strong id="count"></strong></article>
+      </div>
+      <div class="plot">
+        <div class="row"><h2 id="plotTitle">流速曲线</h2><div class="tabs"><button id="velocity" aria-pressed="true">流速</button><button id="delta" aria-pressed="false">校正时差</button></div></div>
+        <div class="legend"><i></i>测量值 <i></i>零流区间 <i></i>疑似异常</div>
+        <canvas tabindex="0" aria-label="时间序列曲线，使用左右方向键逐点查看"></canvas>
+        <div id="cursor">移动鼠标或使用方向键查看采样点</div>
+      </div>
+      <div class="row bottom"><div><h2 id="used"></h2><p id="info"></p></div>
+        <div class="actions"><button id="inputCsv">原始 CSV</button><button id="save">↓　分析 CSV</button></div>
+      </div>
+    </section>
+  </div>
+  <footer>本地离线计算　·　单声道理想模型　·　仅供研发分析
+    <details><summary>CSV 格式与计算说明</summary>
+      <p>三列数值 time_s,up_us,down_us 分别为时间（秒）、逆流和顺流传播时间（微秒）。时间严格递增，支持 5 至 100000 行。示例使用 100 mm、45°、前 80 点零流和 5 ns 阈值下限。</p>
+      <p>时差取逆流减顺流，零流偏差按两路对称分摊。用 11 点 Hampel 窗口标记孤立尖峰。统计排除零流区和异常点，导出保留全部记录。真实流态突变也可能被标记，请逐点复核。</p>
+    </details>
+  </footer>
+</main>
+<script src="src/core.js"></script>
+<script src="src/demo.js"></script>
+<script src="src/ui.js"></script>
+</body></html>
