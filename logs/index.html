@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ToFBench · 流量计日志体检</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="wrap bar"><div class="logo"><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#006d60"/><path d="M5 19H10L14 10L19 26L23 14L26 19H31" stroke="white" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>ToFBench <small>v1.1.0</small></div><div class="actions"><button id="restore">恢复示例</button><button id="choose" class="primary">↑ 导入数据</button></div></div></header>
+<main class="wrap"><input type="file" id="input" hidden>
+<div class="bar intro"><h1>流量计日志体检</h1><small>本地处理　 /　拖入新文件后请重新核对参数</small></div>
+<div class="workspace"><aside><div class="box"><strong id="source"></strong><form id="settings"></form><button class="primary" id="apply">重新分析</button></div>
+<details open><summary>数据格式与使用提示</summary><div id="help"></div><div id="templates"></div></details></aside>
+<article><div id="warning" role="alert"></div><div id="results"></div><div id="exports"></div></article></div><footer>ToFBench　·　MIT　 /　示例为合成数据　 /　计算结果请结合原始记录复核</footer></main>
+<script src="lib.js"></script>
+<script src="tool.js"></script>
+<script src="screen.js"></script></body></html>

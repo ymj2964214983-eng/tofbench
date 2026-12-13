@@ -83,3 +83,5 @@ A centered 11-sample Hampel window truncates at the ends. The program flags a ra
 The median unflagged baseline difference estimates the timing bias. Subtract half the bias from the upstream time and add half to the downstream time. Using the corrected times in seconds and L in metres, v = L × (1/t_down − 1/t_up) / (2 cos θ). This assumes a single straight path, uniform velocity and a constant differential delay. Common timing delays, flow profiles and pressure or temperature corrections are outside the model.
 
 The [benchmark](method.md) estimates a 12.00515 ns offset for a simulated 12 ns input and reports about 0.000556 m/s RMSE on the 516 usable samples. The generator and estimator share the ideal model. This exercises the software and does not establish meter accuracy.
+
+**日志体检** opens the offline log viewer. Import the [counter](../logs/examples/counter.csv) or [temperature](../logs/examples/temperature.dat) text layouts. Review flagged rows in context. Counter differences are suppressed at mode changes and invalid time intervals. Temperature summaries retain flagged samples.
